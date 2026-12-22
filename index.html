@@ -25,8 +25,20 @@ section{padding:54px 0 0}h2{font-size:28px;margin-bottom:18px}h3{font-size:18px;
 blockquote{color:#ddd}blockquote footer{color:var(--g);font-size:14px;margin-top:8px}
 footer.end{margin-top:60px;padding:40px 0;border-top:1px solid var(--b);text-align:center}
 @media(max-width:720px){.hero{grid-template-columns:1fr}.hero img{order:-1;max-width:210px}}
+
+.btn{position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s,border-color .2s;cursor:pointer}
+.btn:hover,.btn:focus-visible{transform:translateY(-3px);box-shadow:0 10px 30px #dd3a2a66;border-color:var(--r)}.btn:active{transform:translateY(0) scale(.97)}
+.btn::after{content:"";position:absolute;top:0;bottom:0;width:45%;left:-60%;background:linear-gradient(100deg,transparent,#ffffff55,transparent);animation:shine 3.2s ease-in-out infinite}
+@keyframes shine{40%,100%{left:130%}}
+.tabs button{transition:transform .2s,border-color .2s}.tabs button:hover{transform:translateY(-2px);border-color:var(--r)}
+.card{transition:transform .25s,border-color .25s}.card:hover{transform:translateY(-4px)}
+.vid{display:block;width:100%;max-width:860px;margin:auto;padding:0;border:0;background:none;cursor:pointer;transition:transform .3s,filter .3s;border-radius:20px}.vid:hover{transform:scale(1.015);filter:drop-shadow(0 0 30px #dd3a2a66)}.vid img{width:100%;display:block}
+.price{font-size:28px;font-weight:700;color:#fff}
+pre,textarea{width:100%;background:#0a0a0c;color:#ddd;border:1px solid var(--b);border-radius:10px;padding:14px;font:13px/1.6 ui-monospace,Menlo,monospace;white-space:pre-wrap}
+.demo{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}.ok{color:#5fd38a}.hold{color:#ffb454}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body><div class="w">
-<nav><b>Asif Hameed</b><div><a href="#solve">What I solve</a><a href="#work">Work</a><a href="#stack">Stack</a><a href="#contact">Contact</a></div></nav>
+<nav><b>Asif Hameed</b><div><a href="#solve">What I solve</a><a href="#work">Work</a><a href="#demo">Live demo</a><a href="#offers">Offers</a><a href="#stack">Stack</a><a href="#contact">Contact</a></div></nav>
 <header class="hero"><div><h1>Full stack .NET.<br><em>AI and automation</em> that remove the manual work.</h1>
 <p>I'm Asif. For 18 years I've built and rescued business software. Founders and CTOs talk to me on the first call, and I'm the one in the code afterwards.</p>
 <a class="btn" href="https://www.upwork.com/freelancers/asifhameed">Hire me on Upwork</a><a class="btn o" href="#intro">Watch 1-minute intro</a></div>
@@ -42,7 +54,28 @@ footer.end{margin-top:60px;padding:40px 0;border-top:1px solid var(--b);text-ali
 <div class="card"><div class="num">5,000+ members</div><h3>Credit union online banking</h3><p>ASP.NET Core, Angular and Azure. Passed PCI DSS.</p></div>
 <div class="card"><div class="num">+50% conversions</div><h3>Bagallery AI chat</h3><p>35% faster responses and 40% less support load.</p></div>
 <div class="card"><div class="num">500K+ SKUs</div><h3>Automotive eCommerce and auctions</h3><p>ASP.NET Core with live inventory sync. <a href="https://github.com/asifhameed8/Autoplicity-AuctionEcommerce-CaseStudy">Case study</a></p></div></div></section>
-<section id="intro"><h2>Meet me</h2><iframe class="video" src="https://www.youtube-nocookie.com/embed/WELM4kuK_M4" title="Asif Hameed intro video" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></section>
+<section><h2>One case, start to finish</h2><div class="flow">
+<div class="step"><small>Problem</small>A distributor's retail orders arrived by EDI and still had to be entered into Sage 50 by hand.</div>
+<div class="step"><small>Built</small>Sales order and logistics automation between SPS Commerce and Sage 50, with an available-to-promise gate.</div>
+<div class="step"><small>Result</small>Orders from retail partners now flow into Sage with no manual entry. Rated 5.0 on Upwork.</div></div></section>
+<section id="demo"><h2>Try the pattern yourself</h2><p style="color:var(--g);margin-bottom:14px">A made-up EDI order. Change a quantity or price and run it: clean lines go through, doubtful ones wait for a person. <a href="https://github.com/asifhameed8/order-to-erp-demo">See the code</a></p>
+<div class="demo"><div><textarea id="edi" rows="10" aria-label="Sample EDI 850">BEG*00*SA*PO-10045**20261201~
+PO1*1*24*EA*4.25**VP*SKU-100~
+PO1*2*500*EA*1.10**VP*SKU-200~
+PO1*3*6*EA*19.00**VP*SKU-300~
+PO1*4*10*EA*7.50**VP*SKU-999~</textarea><p style="margin-top:10px"><button class="btn" id="run" style="border:0;font:inherit;font-weight:600">Run the order</button></p></div>
+<pre id="out" aria-live="polite"></pre></div></section>
+<section id="offers"><h2>Fixed-price ways to start</h2><div class="stats">
+<div class="card"><div class="price">$450+</div><h3>Security audit and fix</h3><p>Web app or API, OWASP Top 10. 3 days.</p></div>
+<div class="card"><div class="price">$750+</div><h3>Stuck app audit</h3><p>Web or mobile, with a fixed-price fix list. 5 days.</p></div>
+<div class="card"><div class="price">$950+</div><h3>AI-built app, launch-ready</h3><p>Claude, Cursor or Lovable output fixed. 7 days.</p></div>
+<div class="card"><div class="price">$400+</div><h3>Desktop app</h3><p>.NET MAUI or WPF, built or modernized. 5 days.</p></div></div></section>
+<section><h2>Your first weeks with me</h2><div class="flow">
+<div class="step"><small>Before you commit</small>You send the brief on Upwork. I reply with a short Loom showing my approach.</div>
+<div class="step"><small>Scope call</small>You talk to the engineer who will write the code.</div>
+<div class="step"><small>Week 1 onward</small>Code in your repo, small reviewable PRs, 5 to 8 hours of US Eastern overlap.</div>
+<div class="step"><small>Handover</small>Documented code, deployment notes, no lock-in.</div></div></section>
+<section id="intro"><h2>Meet me</h2><button class="vid" id="vid" aria-label="Play intro video"><img src="intro.svg" alt="Play my 1-minute intro"></button></section>
 <section id="stack"><h2>Stack</h2><div class="grid">
 <div class="card"><h3>Full stack</h3><div class="chips"><span>C#</span><span>ASP.NET Core</span><span>Angular</span><span>React</span><span>TypeScript</span><span>Node.js</span><span>.NET MAUI</span></div></div>
 <div class="card"><h3>AI</h3><div class="chips"><span>Azure OpenAI</span><span>Semantic Kernel</span><span>RAG</span><span>Azure AI Search</span><span>Document Intelligence</span><span>Voice agents</span><span>Python</span></div></div>
@@ -63,4 +96,13 @@ const P={"Old .NET app":["Review the Web Forms or MVC code and price a plan","Mo
 const T=document.getElementById('tabs'),F=document.getElementById('flow');
 function show(k,b){[...T.children].forEach(x=>x.classList.toggle('on',x===b));F.innerHTML=P[k].map((s,i)=>`<div class="step" style="animation-delay:${i*.15}s"><small>Step ${i+1}</small>${s}</div>`).join('')}
 Object.keys(P).forEach((k,i)=>{const b=document.createElement('button');b.textContent=k;b.onclick=()=>show(k,b);T.appendChild(b);if(!i)show(k,b)});
+
+const INV={'SKU-100':[120,4.25],'SKU-200':[320,1.10],'SKU-300':[40,18.50]},out=document.getElementById('out');
+function run(){const left={},rows=[];let po='';for(const s of document.getElementById('edi').value.split('~')){const f=s.trim().split('*');
+if(f[0]==='BEG')po=f[3];if(f[0]!=='PO1')continue;const q=+f[2],pr=+f[4],sku=f[7],i=INV[sku];let why='';
+if(!i)why='unknown SKU';else if(!Number.isInteger(q)||q<=0)why='bad quantity';else if(pr!==i[1])why='price differs, list is '+i[1].toFixed(2);else{left[sku]??=i[0];if(q>left[sku])why='only '+left[sku]+' available';else left[sku]-=q}
+rows.push([why,sku+' x '+q])}
+out.textContent=rows.length?'PO '+po+'\n\n':'No order lines found.';for(const [why,t] of rows){const e=document.createElement('div');e.className=why?'hold':'ok';e.textContent=why?'HELD   '+t+': '+why:'READY  '+t;out.appendChild(e)}}
+document.getElementById('run').onclick=run;run();
+document.getElementById('vid').onclick=e=>{const f=document.createElement('iframe');f.className='video';f.src='https://www.youtube-nocookie.com/embed/WELM4kuK_M4?autoplay=1';f.allow='autoplay; encrypted-media; picture-in-picture';f.allowFullscreen=true;f.title='Asif Hameed intro video';e.currentTarget.replaceWith(f)};
 </script></body></html>
